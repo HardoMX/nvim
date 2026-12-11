@@ -16,8 +16,8 @@ vim.lsp.enable("nixd")
 vim.lsp.config("nixd", {
     settings = {
         nixd = {
-	    formatting = { command = { "nixfmt" } },
-	},
+            formatting = { command = { "nixfmt", "--indent=4" } },
+        },
     },
 })
 
