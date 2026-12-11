@@ -28,7 +28,8 @@ return {
                 "toml",
                 "xml",
                 "dockerfile",
-                "sql" })
+		"nix",
+                "sql", })
         end
     },
     {

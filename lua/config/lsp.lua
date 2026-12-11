@@ -11,6 +11,15 @@ vim.lsp.enable("ansiblels")
 vim.lsp.enable("marksman")
 vim.lsp.enable("css_variables")
 vim.lsp.enable("cssmodules_ls")
+vim.lsp.enable("nixd")
+
+vim.lsp.config("nixd", {
+    settings = {
+        nixd = {
+	    formatting = { command = { "nixfmt" } },
+	},
+    },
+})
 
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
