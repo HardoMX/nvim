@@ -29,7 +29,22 @@ return {
                     { name = "path" },
                     { name = "nvim_px_to_rem" },
                     { name = "nvim_lsp" },
-                    { name = "luasnip" },
+                    {
+                        name = "luasnip",
+                        entry_filter = function(entry)
+                            local filetype = vim.bo.filetype
+                            local filename = vim.api.nvim_buf_get_name(0)
+
+                            local is_compose = filetype == "yaml.docker-compose"
+                            local is_workflow = filename:match("/%.github/workflows/")
+
+                            if is_compose or is_workflow then
+                                return not entry:get_completion_item().label:match("^k%-")
+                            end
+
+                            return true
+                        end
+                    },
                     { name = "nvim_lua" },
                     -- Currently broken: { name = "nvim-html-css" },
                 }, {
